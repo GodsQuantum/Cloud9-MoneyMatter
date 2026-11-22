@@ -130,4 +130,5 @@ jobs:
         shell: bash
         run: |
           echo "Candidate: ghcr.io/godsquantum/cloud9-moneymatter-backend:upstream-${{ steps.upstream.outputs.version }}-patch-${{ github.sha }}-run-${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Rolling latest only when upstream stable equals the pre-approved lock. Version v0.33.15 passed production DB/OAuth and rollback; future updates stay immutable candidates until recertified." >> "$GITHUB_STEP_SUMMARY"
+          approved="$(python3 -c 'import json;print(json.load(open("upstream-lock.json"))["stable_tag"])')"
+          echo "Rolling latest is limited to the approved official tag ($approved). New upstream tags remain immutable candidates until OAuth and production database E2E tests are repeated." >> "$GITHUB_STEP_SUMMARY"
