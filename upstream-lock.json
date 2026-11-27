@@ -1,8 +1,8 @@
 {
   "schema": "cloud9-moneymatter-upstream-lock-v1",
   "upstream": "letehaha/moneymatter",
-  "stable_tag": "v0.33.20",
+  "stable_tag": "v0.34.4",
   "patch_repository": "GodsQuantum/Cloud9-MoneyMatter",
   "patch": "patches/Cloud9-OAuth-RFC6749.patch",
-  "state": "Official v0.33.20 + RFC6749 OAuth patch approved 2026-11-22 after successful GitHub Actions CI run 44999169464, isolated real PostgreSQL clone migration, verified production data-count parity, and independent OAuth MCP read-only E2E tests for both configured identities. Backend and frontend healthy; database dump, ZFS snapshot and prior production image kept for rollback. Only this tag may receive rolling latest; subsequent upstream versions stay immutable candidates pending recertification."
+  "state": "Official v0.34.4 + RFC6749 OAuth patch approved 2026-11-27 after successful immutable candidate CI run 45916660985, isolated PostgreSQL clone migration (172 to 181), production identity/count parity of existing tables and exact major-unit conversion across all 42 specified money columns, paired official frontend v0.34.4, healthy backend/frontend, and independent existing-session OAuth MCP read-only currency catalog checks for both identities. Private logical backups, ZFS snapshots and prior images retained. Only this approved upstream tag may receive rolling latest. New release or patch changes still require recertification."
 }
